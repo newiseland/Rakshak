@@ -73,7 +73,6 @@ class Inline:
             )
         return self.ikm(keyboard)
 
-
     def help_markup(
         self, _lang: dict, back: bool = False
     ) -> types.InlineKeyboardMarkup:
@@ -198,7 +197,7 @@ class Inline:
                     self.ikb(text=lang["aloneowner"], user_id=config.OWNER_ID, style=ButtonStyle.DANGER),
                     self.ikb(
                         text=lang["source"],
-                        url="\x68\x74\x74\x70\x73\x3A\x2F\x2F\x74\x2E\x6D\x65\x2F\x48\x41\x52\x52\x59\x41\x53\x48\x55", style=ButtonStyle.DANGER
+                        url="https://t.me/Nova_coder", style=ButtonStyle.DANGER
                     )
                 ]
             ]
@@ -214,5 +213,4 @@ class Inline:
                     self.ikb(text="Youtube", url=link),
                 ],
             ]
-      )
-      
+        )
