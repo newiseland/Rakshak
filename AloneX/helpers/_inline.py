@@ -33,17 +33,43 @@ class Inline:
             )
         elif timer:
             keyboard.append(
-                [self.ikb(text=timer, callback_data=f"controls status {chat_id}", style=ButtonStyle.PRIMARY)]
+                [
+                    self.ikb(
+                        text=timer,
+                        callback_data=f"controls status {chat_id}",
+                        style=ButtonStyle.PRIMARY,
+                    )
+                ]
             )
 
         if not remove:
             keyboard.append(
                 [
-                    self.ikb(text="▷", callback_data=f"controls resume {chat_id}", style=ButtonStyle.SUCCESS),
-                    self.ikb(text="II", callback_data=f"controls pause {chat_id}", style=ButtonStyle.SUCCESS),
-                    self.ikb(text="⥁", callback_data=f"controls replay {chat_id}", style=ButtonStyle.PRIMARY),
-                    self.ikb(text="‣‣I", callback_data=f"controls skip {chat_id}", style=ButtonStyle.DANGER),
-                    self.ikb(text="▢", callback_data=f"controls stop {chat_id}", style=ButtonStyle.DANGER),
+                    self.ikb(
+                        text="▷",
+                        callback_data=f"controls resume {chat_id}",
+                        style=ButtonStyle.SUCCESS,
+                    ),
+                    self.ikb(
+                        text="II",
+                        callback_data=f"controls pause {chat_id}",
+                        style=ButtonStyle.SUCCESS,
+                    ),
+                    self.ikb(
+                        text="⥁",
+                        callback_data=f"controls replay {chat_id}",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    self.ikb(
+                        text="‣‣I",
+                        callback_data=f"controls skip {chat_id}",
+                        style=ButtonStyle.DANGER,
+                    ),
+                    self.ikb(
+                        text="▢",
+                        callback_data=f"controls stop {chat_id}",
+                        style=ButtonStyle.DANGER,
+                    ),
                 ]
             )
             if not _lang:
@@ -73,28 +99,57 @@ class Inline:
             )
         return self.ikm(keyboard)
 
-
     def help_markup(
         self, _lang: dict, back: bool = False
     ) -> types.InlineKeyboardMarkup:
         if back:
             rows = [
                 [
-                    self.ikb(text=_lang["back"], callback_data="help back", style=ButtonStyle.PRIMARY),
-                    self.ikb(text=_lang["close"], callback_data="help close", style=ButtonStyle.DANGER),
+                    self.ikb(
+                        text=_lang["back"],
+                        callback_data="help back",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    self.ikb(
+                        text=_lang["close"],
+                        callback_data="help close",
+                        style=ButtonStyle.DANGER,
+                    ),
                 ]
             ]
         else:
-            cbs = ["admins", "auth", "blist", "lang", "ping", "play", "queue", "stats", "sudo"]
+            cbs = [
+                "admins",
+                "auth",
+                "blist",
+                "lang",
+                "ping",
+                "play",
+                "queue",
+                "stats",
+                "sudo",
+            ]
             buttons = [
-                self.ikb(text=_lang[f"help_{i}"], callback_data=f"help {cb}", style=ButtonStyle.PRIMARY)
+                self.ikb(
+                    text=_lang[f"help_{i}"],
+                    callback_data=f"help {cb}",
+                    style=ButtonStyle.PRIMARY,
+                )
                 for i, cb in enumerate(cbs)
             ]
             rows = [buttons[i : i + 3] for i in range(0, len(buttons), 3)]
             rows.append(
                 [
-                    self.ikb(text=_lang["back"], callback_data="help_back_start", style=ButtonStyle.PRIMARY),
-                    self.ikb(text=_lang["close"], callback_data="help close", style=ButtonStyle.DANGER),
+                    self.ikb(
+                        text=_lang["back"],
+                        callback_data="help_back_start",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    self.ikb(
+                        text=_lang["close"],
+                        callback_data="help close",
+                        style=ButtonStyle.DANGER,
+                    ),
                 ]
             )
 
@@ -183,23 +238,43 @@ class Inline:
             [
                 self.ikb(
                     text=lang["add_me"],
-                    url=f"https://t.me/{app.username}?startgroup=true", style=ButtonStyle.PRIMARY
+                    url=f"https://t.me/{app.username}?startgroup=true",
+                    style=ButtonStyle.PRIMARY,
                 )
             ],
-            [self.ikb(text=lang["help"], callback_data="help", style=ButtonStyle.PRIMARY)],
             [
-                self.ikb(text=lang["support"], url=config.SUPPORT_CHAT, style=ButtonStyle.SUCCESS),
-                self.ikb(text=lang["channel"], url=config.SUPPORT_CHANNEL, style=ButtonStyle.SUCCESS),
+                self.ikb(
+                    text=lang["help"],
+                    callback_data="help",
+                    style=ButtonStyle.PRIMARY,
+                )
+            ],
+            [
+                self.ikb(
+                    text=lang["support"],
+                    url=config.SUPPORT_CHAT,
+                    style=ButtonStyle.SUCCESS,
+                ),
+                self.ikb(
+                    text=lang["channel"],
+                    url=config.SUPPORT_CHANNEL,
+                    style=ButtonStyle.SUCCESS,
+                ),
             ],
         ]
         if private:
             rows += [
                 [
-                    self.ikb(text=lang["aloneowner"], user_id=config.OWNER_ID, style=ButtonStyle.DANGER),
+                    self.ikb(
+                        text=lang["aloneowner"],
+                        user_id=config.OWNER_ID,
+                        style=ButtonStyle.DANGER,
+                    ),
                     self.ikb(
                         text=lang["source"],
-                        url="\x68\x74\x74\x70\x73\x3A\x2F\x2F\x74\x2E\x6D\x65\x2F\x48\x41\x52\x52\x59\x41\x53\x48\x55", style=ButtonStyle.DANGER
-                    )
+                        url="\x68\x74\x74\x70\x73\x3A\x2F\x2F\x74\x2E\x6D\x65\x2F\x4E\x6F\x76\x61\x5F\x63\x6F\x64\x65\x72",
+                        style=ButtonStyle.DANGER,
+                    ),
                 ]
             ]
         else:
@@ -214,5 +289,4 @@ class Inline:
                     self.ikb(text="Youtube", url=link),
                 ],
             ]
-      )
-      
+        )
